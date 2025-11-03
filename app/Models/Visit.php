@@ -46,18 +46,10 @@ class Visit extends Model
     }
 
     /**
-     * Get the payment associated with the visit
+     * Get the payment associated with the visit (single-payment-per-visit model)
      */
     public function payment(): HasOne
     {
         return $this->hasOne(Payment::class);
-    }
-    
-    /**
-     * Get all payments for the visit
-     */
-    public function payments(): HasMany
-    {
-        return $this->hasMany(Payment::class);
     }
 }

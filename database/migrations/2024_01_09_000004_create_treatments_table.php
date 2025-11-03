@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('quantity_given');
             $table->string('dosage');
             $table->integer('duration_days');
-            $table->enum('type_of_treatment', ['checkup', 'dressing', 'injection', 'prescription', 'other']);
+            $table->string('type_of_treatment', 20);
             $table->text('treatment_notes')->nullable();
             $table->timestamps();
         });

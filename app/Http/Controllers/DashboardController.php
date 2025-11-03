@@ -32,14 +32,25 @@ class DashboardController extends Controller
         ];
 
         // Get monthly visit statistics for chart
-        $monthlyVisits = Visit::select(
-            DB::raw('DATE_FORMAT(visit_date, "%Y-%m") as month'),
-            DB::raw('COUNT(*) as total')
-        )
-            ->groupBy('month')
-            ->orderBy('month')
-            ->limit(6)
-            ->get();
+        if (DB::getDriverName() === 'pgsql') {
+            $monthlyVisits = Visit::select(
+                DB::raw("to_char(visit_date, 'YYYY-MM') as month"),
+                DB::raw('COUNT(*) as total')
+            )
+                ->groupBy('month')
+                ->orderBy('month')
+                ->limit(6)
+                ->get();
+        } else {
+            $monthlyVisits = Visit::select(
+                DB::raw('DATE_FORMAT(visit_date, "%Y-%m") as month'),
+                DB::raw('COUNT(*) as total')
+            )
+                ->groupBy('month')
+                ->orderBy('month')
+                ->limit(6)
+                ->get();
+        }
 
         // Get medicine usage statistics for chart
         $medicineUsage = DB::table('treatments')

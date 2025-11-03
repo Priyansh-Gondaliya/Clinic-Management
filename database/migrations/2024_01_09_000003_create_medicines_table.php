@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('medicines', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->enum('type', ['tablet', 'syrup', 'injection', 'bottle', 'other']);
+            $table->string('type', 20);
             $table->integer('stock_quantity');
             $table->date('ordered_date');
             $table->date('expiry_date');

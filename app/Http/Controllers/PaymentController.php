@@ -16,7 +16,7 @@ class PaymentController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = Payment::with(['visit.patient', 'visit.payments']);
+        $query = Payment::with(['visit.patient']);
 
         // Filter by payment status
         if ($request->has('status')) {
@@ -54,7 +54,7 @@ class PaymentController extends Controller
      */
     public function create(Request $request): View
     {
-        $visit = Visit::with(['patient', 'payments'])->findOrFail($request->input('visit_id'));
+        $visit = Visit::with(['patient', 'payment'])->findOrFail($request->input('visit_id'));
         return view('payments.create', compact('visit'));
     }
 
@@ -72,7 +72,11 @@ class PaymentController extends Controller
 
         try {
             DB::transaction(function() use ($validated) {
-                $payment = Payment::create($validated);
+                // Use updateOrCreate for single-payment-per-visit model
+                $payment = Payment::updateOrCreate(
+                    ['visit_id' => $validated['visit_id']],
+                    $validated
+                );
 
                 // Update patient payment status if payment is complete
                 if ($payment->isComplete()) {
@@ -92,7 +96,7 @@ class PaymentController extends Controller
      */
     public function show(Payment $payment): View
     {
-        $payment->load(['visit.patient', 'visit.payments']);
+        $payment->load(['visit.patient']);
         return view('payments.show', compact('payment'));
     }
 
@@ -101,7 +105,7 @@ class PaymentController extends Controller
      */
     public function edit(Payment $payment): View
     {
-        $payment->load(['visit.patient', 'visit.payments']);
+        $payment->load(['visit.patient']);
         return view('payments.edit', compact('payment'));
     }
 
@@ -140,7 +144,7 @@ class PaymentController extends Controller
      */
     public function pendingPayments(): View
     {
-        $pendingPayments = Payment::with(['visit.patient', 'visit.payments'])
+        $pendingPayments = Payment::with(['visit.patient'])
             ->where('is_paid', false)
             ->latest()
             ->get()

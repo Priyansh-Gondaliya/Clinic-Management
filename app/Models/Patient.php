@@ -39,9 +39,13 @@ class Patient extends Model
     public function getTotalUnpaidAmount(): float
     {
         return $this->visits()
-            ->whereHas('payment', function ($query) {
-                $query->where('is_paid', false);
-            })
-            ->sum('total_charge');
+            ->with('payment')
+            ->get()
+            ->sum(function ($visit) {
+                if ($visit->payment && !$visit->payment->is_paid) {
+                    return $visit->payment->total_charge - $visit->payment->amount_paid;
+                }
+                return 0;
+            });
     }
 }

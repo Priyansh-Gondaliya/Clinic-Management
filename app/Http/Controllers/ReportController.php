@@ -94,10 +94,7 @@ class ReportController extends Controller
         ];
 
         // Daily visit trend
-        $visitTrend = Visit::select(
-            DB::raw('DATE(visit_date) as date'),
-            DB::raw('COUNT(*) as total')
-        )
+        $visitTrend = Visit::selectRaw('visit_date::date as date, COUNT(*) as total')
             ->whereBetween('visit_date', [$fromDate, $toDate])
             ->groupBy('date')
             ->orderBy('date')

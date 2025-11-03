@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('vehicles', function (Blueprint $table) {
             $table->id();
-            $table->string('Vehicle_Name');
+            $table->string('vehicle_name');
             $table->string('model');
-            $table->date('year');
+            $table->smallInteger('year');
             $table->integer('mileage');
-            $table->decimal('price');
+            $table->decimal('price', 10, 2);
             $table->timestamps();
         });
     }

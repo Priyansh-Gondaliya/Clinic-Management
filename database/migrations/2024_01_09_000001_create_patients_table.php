@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->integer('age');
-            $table->enum('gender', ['male', 'female', 'other']);
+            $table->string('gender', 20);
             $table->text('address');
             $table->string('contact');
             $table->boolean('is_paid')->default(false);

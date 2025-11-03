@@ -16,9 +16,12 @@ return new class extends Migration
             $table->foreignId('visit_id')->constrained()->onDelete('cascade');
             $table->decimal('total_charge', 10, 2);
             $table->decimal('amount_paid', 10, 2);
-            $table->enum('payment_method', ['cash', 'upi', 'card', 'other']);
+            $table->string('payment_method', 20);
             $table->boolean('is_paid')->default(false);
             $table->timestamps();
+            
+            // Add unique constraint for single-payment-per-visit model
+            $table->unique('visit_id');
         });
     }
 

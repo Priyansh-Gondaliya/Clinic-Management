@@ -1,65 +1,170 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Clinic Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive Laravel-based clinic management system for managing patients, visits, treatments, medicines, and payments. This application is fully compatible with PostgreSQL and Supabase.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Patient Management**: Track patient information, medical history, and payment status
+- **Visit Tracking**: Record patient visits with illness descriptions and treatment types
+- **Medicine Inventory**: Manage medicine stock, expiry dates, and suppliers
+- **Treatment Records**: Document treatments, prescriptions, and dosages
+- **Payment Processing**: Handle payments with multiple payment methods (cash, UPI, card)
+- **Reports & Analytics**: Generate comprehensive reports on clinic operations
+- **Dashboard**: Real-time statistics and insights
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Database Compatibility
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+This application supports both MySQL and PostgreSQL databases, with full Supabase compatibility.
 
-## Learning Laravel
+### PostgreSQL / Supabase Setup
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. **Copy the PostgreSQL environment file**:
+   ```bash
+   cp .env.example.pg .env
+   ```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+2. **Configure your database credentials** in `.env`:
+   ```env
+   DB_CONNECTION=pgsql
+   DB_HOST=db.your-project.supabase.co
+   DB_PORT=5432
+   DB_DATABASE=postgres
+   DB_USERNAME=postgres
+   DB_PASSWORD=your-database-password
+   DB_SCHEMA=public
+   DB_SSLMODE=require
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+   **Note**: For Supabase, `DB_SSLMODE=require` is mandatory for secure connections.
 
-## Laravel Sponsors
+3. **Generate application key**:
+   ```bash
+   php artisan key:generate
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. **Run migrations and seed the database**:
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
 
-### Premium Partners
+### MySQL Setup
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+For MySQL, use the standard `.env.example`:
+```bash
+cp .env.example .env
+```
 
-## Contributing
+Configure MySQL credentials:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=clinic_management
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Installation
 
-## Code of Conduct
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd clinic-management
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. **Install dependencies**:
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Security Vulnerabilities
+3. **Set up environment** (see Database Compatibility section above)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Build assets**:
+   ```bash
+   npm run build
+   ```
+
+5. **Start the development server**:
+   ```bash
+   php artisan serve
+   ```
+
+6. **Access the application**:
+   Open your browser and navigate to `http://localhost:8000`
+
+## Testing the Application
+
+### Verification Test Plan
+
+After setting up the database, verify the following functionality:
+
+1. **Patient Creation**:
+   - Navigate to Patients section
+   - Create a new patient with name, age, gender, contact, and address
+   - Verify patient appears in the list
+
+2. **Visit Creation**:
+   - Select a patient
+   - Create a new visit with visit date and illness description
+   - Mark treatment types (homeopathy, phlebotomy, injected bottle)
+   - Verify visit is recorded
+
+3. **Treatment Creation**:
+   - For a visit, add treatments
+   - Select medicines and specify dosage, quantity, and duration
+   - Verify medicine stock is reduced automatically
+
+4. **Payment Processing**:
+   - Create or update a payment for a visit
+   - Enter total charge and amount paid
+   - Select payment method
+   - Verify payment status updates correctly
+   - **Note**: Single-payment-per-visit model is enforced
+
+5. **Reports**:
+   - Check dashboard for statistics
+   - View pending payments report
+   - Generate clinic overview report
+   - Review medicine inventory report
+
+## Architecture Notes
+
+### Payment Model
+This application uses a **single-payment-per-visit** model:
+- Each visit can have only one payment record
+- Payments can be updated to add partial payments
+- The `payments.visit_id` column has a unique constraint
+
+### Database Portability
+- All enum columns have been converted to string columns with validation
+- Date formatting uses driver-specific functions (PostgreSQL `to_char` vs MySQL `DATE_FORMAT`)
+- Foreign key handling in seeders is database-aware
+- Decimal precision is explicitly defined for all monetary fields
+
+## Project Structure
+
+```
+app/
+├── Http/Controllers/    # Application controllers
+├── Models/             # Eloquent models
+database/
+├── migrations/         # Database migrations (PostgreSQL compatible)
+├── seeders/           # Database seeders
+resources/
+├── views/             # Blade templates
+routes/
+└── web.php            # Application routes
+```
+
+## Key Models
+
+- **Patient**: Patient information and medical records
+- **Visit**: Patient visit records
+- **Medicine**: Medicine inventory management
+- **Treatment**: Treatment and prescription records
+- **Payment**: Payment tracking (single per visit)
+- **Vehicle**: Vehicle management (if applicable)
 
 ## License
 
