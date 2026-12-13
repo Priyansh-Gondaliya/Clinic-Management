@@ -7,6 +7,7 @@ use App\Models\Visit;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class PaymentController extends Controller
@@ -37,16 +38,20 @@ class PaymentController extends Controller
             $query->whereDate('created_at', '<=', $to);
         }
 
-        $payments = $query->latest()->paginate(15);
+        $key = 'payments:index:' . Cache::get('data:version', 1) . ':' . md5(serialize($request->query()));
+        $data = Cache::remember($key, 300, function () use ($query) {
+            $payments = $query->latest()->paginate(15);
 
-        // Get payment statistics
-        $stats = [
-            'total_pending' => Payment::where('is_paid', false)->sum('total_charge'),
-            'total_received' => Payment::sum('amount_paid'),
-            'today_received' => Payment::whereDate('updated_at', today())->sum('amount_paid')
-        ];
+            $stats = [
+                'total_pending' => Payment::where('is_paid', false)->sum('total_charge'),
+                'total_received' => Payment::sum('amount_paid'),
+                'today_received' => Payment::whereDate('created_at', today())->sum('amount_paid')
+            ];
 
-        return view('payments.index', compact('payments', 'stats'));
+            return compact('payments', 'stats');
+        });
+
+        return view('payments.index', $data);
     }
 
     /**
@@ -144,11 +149,29 @@ class PaymentController extends Controller
      */
     public function pendingPayments(): View
     {
-        $pendingPayments = Payment::with(['visit.patient'])
-            ->where('is_paid', false)
-            ->latest()
-            ->get()
-            ->groupBy('visit.patient_id');
+        $key = 'payments:pending:' . Cache::get('data:version', 1);
+
+        $pendingPayments = Cache::remember($key, 300, function () {
+            return Payment::with(['visit.patient'])
+                ->where('is_paid', false)
+                ->latest()
+                ->get()
+                ->groupBy(function ($payment) {
+                    return $payment->visit->patient_id;
+                })
+                ->map(function ($group) {
+                    $first = $group->first();
+
+                    return [
+                        'patient' => $first->visit->patient,
+                        'total_pending' => $group->sum(function ($payment) {
+                            return $payment->total_charge - $payment->amount_paid;
+                        }),
+                        'visits' => $group->count(),
+                        'last_visit' => $first->visit->visit_date,
+                    ];
+                });
+        });
 
         return view('payments.pending', compact('pendingPayments'));
     }

@@ -6,6 +6,7 @@ use App\Models\Medicine;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Cache;
 
 class MedicineController extends Controller
 {
@@ -36,13 +37,16 @@ class MedicineController extends Controller
             $query->where('expiry_date', '<', now());
         }
 
-        $medicines = $query->latest()->paginate(15);
+        $key = 'medicines:index:' . Cache::get('data:version', 1) . ':' . md5(serialize($request->query()));
+        $data = Cache::remember($key, 300, function () use ($query) {
+            $medicines = $query->latest()->paginate(15);
+            $lowStockMedicines = Medicine::where('stock_quantity', '<', 5)->get();
+            $expiredMedicines = Medicine::where('expiry_date', '<', now())->get();
 
-        // Get low stock and expired medicines
-        $lowStockMedicines = Medicine::where('stock_quantity', '<', 5)->get();
-        $expiredMedicines = Medicine::where('expiry_date', '<', now())->get();
+            return compact('medicines', 'lowStockMedicines', 'expiredMedicines');
+        });
 
-        return view('medicines.index', compact('medicines', 'lowStockMedicines', 'expiredMedicines'));
+        return view('medicines.index', $data);
     }
 
     /**

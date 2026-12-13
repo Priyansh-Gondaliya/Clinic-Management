@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-semibold text-lg sm:text-xl text-gray-800 leading-tight">
                 {{ __('Medicine Inventory') }}
             </h2>
             <a href="{{ route('medicines.create') }}"
@@ -61,7 +61,7 @@
 
             <!-- Filters -->
             <div class="bg-white overflow-hidden shadow-sm rounded-lg mb-6">
-                <div class="p-6 bg-white border-b border-gray-200">
+                <div class="p-4 sm:p-6 bg-white border-b border-gray-200">
                     <form action="{{ route('medicines.index') }}" method="GET" class="space-y-4 md:space-y-0 md:flex md:space-x-4">
                         <!-- Search -->
                         <div class="flex-1">
@@ -110,31 +110,31 @@
 
             <!-- Medicines Table -->
             <div class="bg-white overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6 bg-white border-b border-gray-200">
+                <div class="p-4 sm:p-6 bg-white border-b border-gray-200">
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Supplier</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Expiry Date</th>
-                                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    <th scope="col" class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th scope="col" class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                    <th scope="col" class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                                    <th scope="col" class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Supplier</th>
+                                    <th scope="col" class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Expiry Date</th>
+                                    <th scope="col" class="px-3 py-3 sm:px-6 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
                                 @forelse($medicines as $medicine)
                                     <tr>
-                                        <td class="px-6 py-4 whitespace-nowrap">
+                                        <td class="px-3 py-4 sm:px-6 whitespace-nowrap">
                                             <div class="text-sm font-medium text-gray-900">{{ $medicine->name }}</div>
                                         </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
+                                        <td class="px-3 py-4 sm:px-6 whitespace-nowrap">
                                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
                                                 {{ ucfirst($medicine->type) }}
                                             </span>
                                         </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
+                                        <td class="px-3 py-4 sm:px-6 whitespace-nowrap">
                                             <div class="flex items-center">
                                                 <span class="text-sm {{ $medicine->isLowStock() ? 'text-red-600 font-medium' : 'text-gray-900' }}">
                                                     {{ $medicine->stock_quantity }}
@@ -146,15 +146,15 @@
                                                 @endif
                                             </div>
                                         </td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <td class="px-3 py-4 sm:px-6 whitespace-nowrap text-sm text-gray-500">
                                             {{ $medicine->supplier_name }}
                                         </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
+                                        <td class="px-3 py-4 sm:px-6 whitespace-nowrap">
                                             <span class="text-sm {{ $medicine->isExpired() ? 'text-red-600 font-medium' : 'text-gray-900' }}">
                                                 {{ $medicine->expiry_date->format('M d, Y') }}
                                             </span>
                                         </td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <td class="px-3 py-4 sm:px-6 whitespace-nowrap text-right text-sm font-medium">
                                             <button onclick="openUpdateStockModal('{{ $medicine->id }}', '{{ $medicine->name }}', {{ $medicine->stock_quantity }})"
                                                 class="text-green-600 hover:text-green-900 mr-3">Update Stock</button>
                                             <a href="{{ route('medicines.edit', $medicine) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</a>
@@ -163,7 +163,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                                        <td colspan="6" class="px-3 py-4 sm:px-6 whitespace-nowrap text-sm text-gray-500 text-center">
                                             No medicines found.
                                         </td>
                                     </tr>

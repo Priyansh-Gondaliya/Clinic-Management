@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-lg sm:text-xl text-gray-800 leading-tight">
             {{ __('New Treatment') }}
         </h2>
     </x-slot>
@@ -8,7 +8,7 @@
     <div class="py-6">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm rounded-lg">
-                <div class="p-6 bg-white border-b border-gray-200">
+                <div class="p-4 sm:p-6 bg-white border-b border-gray-200">
                     <form method="POST" action="{{ route('treatments.store') }}" class="space-y-6" id="treatmentForm">
                         @csrf
 
@@ -37,7 +37,7 @@
                                 class="mt-1 block w-full min-h-[40px] px-3 py-2 text-sm border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition-colors duration-200"
                                 required>
                                 <option value="">Select Type</option>
-                                @foreach(['homeopathy', 'phlebotomy', 'bottle'] as $type)
+                                @foreach(['checkup', 'dressing', 'injection', 'prescription', 'other'] as $type)
                                     <option value="{{ $type }}" {{ old('type_of_treatment') === $type ? 'selected' : '' }}>
                                         {{ ucfirst($type) }}
                                     </option>
@@ -63,7 +63,7 @@
 
                         <!-- Medicines Section -->
                         <div class="space-y-4">
-                            <div class="flex justify-between items-center">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="text-lg font-medium text-gray-900">Medicines</h3>
                                 <button type="button" onclick="addMedicineRow()"
                                     class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded inline-flex items-center">
@@ -82,10 +82,10 @@
                         <!-- Notes -->
                         <div>
                             <label for="notes" class="block text-sm font-medium text-gray-700">Treatment Notes</label>
-                            <textarea name="notes" id="notes" rows="3"
+                            <textarea name="treatment_notes" id="treatment_notes" rows="3"
                                 class="mt-1 block w-full min-h-[40px] px-3 py-2 text-sm border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition-colors duration-200"
-                                placeholder="Enter any additional notes about the treatment...">{{ old('notes') }}</textarea>
-                            @error('notes')
+                                placeholder="Enter any additional notes about the treatment...">{{ old('treatment_notes') }}</textarea>
+                            @error('treatment_notes')
                                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                             @enderror
                         </div>

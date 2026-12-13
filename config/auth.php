@@ -4,6 +4,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Single-User Login
+    |--------------------------------------------------------------------------
+    |
+    | This clinic uses one account configured in .env. The password is stored
+    | as a bcrypt hash, never as plaintext. If either value is empty the app
+    | stays locked. Change the hash to change the password.
+    |
+    */
+
+    'single' => [
+        // shortcut: one shared account, no roles or audit trail. Upgrade: swap to Laravel auth with a users table if staff need separate logins.
+        'username' => env('CLINIC_USERNAME'),
+        'password_hash' => env('CLINIC_PASSWORD_HASH'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Authentication Defaults
     |--------------------------------------------------------------------------
     |

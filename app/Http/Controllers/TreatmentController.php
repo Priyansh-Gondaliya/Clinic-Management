@@ -8,6 +8,7 @@ use App\Models\Medicine;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class TreatmentController extends Controller
@@ -37,7 +38,8 @@ class TreatmentController extends Controller
             });
         }
 
-        $treatments = $query->latest()->paginate(15);
+        $key = 'treatments:index:' . Cache::get('data:version', 1) . ':' . md5(serialize($request->query()));
+        $treatments = Cache::remember($key, 300, fn () => $query->latest()->paginate(15));
 
         return view('treatments.index', compact('treatments'));
     }

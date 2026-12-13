@@ -52,16 +52,7 @@ class TreatmentSeeder extends Seeder
             }
         }
         
-        // For PostgreSQL/Supabase: Insert without disabling triggers (not allowed)
-        // Instead, we'll insert directly without triggering model events
-        if (DB::getDriverName() === 'pgsql') {
-            // PostgreSQL: Just insert directly, skip trigger disabling
-            DB::table('treatments')->insert($treatments);
-        } else {
-            // MySQL: Disable foreign key checks to avoid issues with stock reduction
-            DB::statement('SET FOREIGN_KEY_CHECKS=0');
-            DB::table('treatments')->insert($treatments);
-            DB::statement('SET FOREIGN_KEY_CHECKS=1');
-        }
+        // Insert treatments directly for all drivers (FKs to visits/medicines are satisfied)
+        DB::table('treatments')->insert($treatments);
     }
 }

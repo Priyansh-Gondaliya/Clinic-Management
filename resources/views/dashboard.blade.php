@@ -1,26 +1,46 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-lg sm:text-xl text-gray-800 leading-tight">
             {{ __('Dashboard') }}
         </h2>
     </x-slot>
 
     <div class="py-6">
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <a href="{{ route('visits.create') }}" class="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-lg text-sm">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                New Visit
+            </a>
+            <a href="{{ route('patients.create') }}" class="flex items-center justify-center gap-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 font-semibold py-2.5 px-4 rounded-lg text-sm">
+                <svg class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                New Patient
+            </a>
+            <a href="{{ route('payments.pending') }}" class="flex items-center justify-center gap-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 font-semibold py-2.5 px-4 rounded-lg text-sm">
+                <svg class="h-5 w-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Pending Payments
+            </a>
+            <a href="{{ route('medicines.index') }}" class="flex items-center justify-center gap-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 font-semibold py-2.5 px-4 rounded-lg text-sm">
+                <svg class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Medicines
+            </a>
+        </div>
+
         <!-- Today's Statistics -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mb-6">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-4 sm:p-6">
                 <div class="text-gray-900 text-xl font-semibold mb-2">Today's Visits</div>
                 <div class="text-3xl font-bold text-indigo-600">{{ $todayStats['visits'] }}</div>
             </div>
-            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-4 sm:p-6">
                 <div class="text-gray-900 text-xl font-semibold mb-2">New Patients</div>
                 <div class="text-3xl font-bold text-green-600">{{ $todayStats['new_patients'] }}</div>
             </div>
-            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-4 sm:p-6">
                 <div class="text-gray-900 text-xl font-semibold mb-2">Today's Income</div>
                 <div class="text-3xl font-bold text-blue-600">₹{{ number_format($todayStats['income']) }}</div>
             </div>
-            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-4 sm:p-6">
                 <div class="text-gray-900 text-xl font-semibold mb-2">Pending Payments</div>
                 <div class="text-3xl font-bold text-red-600">{{ $todayStats['pending_payments'] }}</div>
             </div>
@@ -49,9 +69,9 @@
         </div>
         @endif
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             <!-- Monthly Visits Chart -->
-            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-4 sm:p-6">
                 <h3 class="text-lg font-semibold mb-4">Monthly Visits</h3>
                 <div style="height: 300px; position: relative;">
                     <canvas id="visitsChart"></canvas>
@@ -59,7 +79,7 @@
             </div>
 
             <!-- Medicine Usage Chart -->
-            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-4 sm:p-6">
                 <h3 class="text-lg font-semibold mb-4">Medicine Usage</h3>
                 <div style="height: 300px; position: relative;">
                     <canvas id="medicineChart"></canvas>
@@ -67,29 +87,29 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
             <!-- Recent Visits -->
-            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-4 sm:p-6">
                 <h3 class="text-lg font-semibold mb-4">Recent Visits</h3>
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient</th>
+                                <th class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                <th class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
                             @foreach($recentVisits as $visit)
                             <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                <td class="px-3 py-4 sm:px-6 whitespace-nowrap text-sm font-medium text-gray-900">
                                     {{ $visit->patient->name }}
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <td class="px-3 py-4 sm:px-6 whitespace-nowrap text-sm text-gray-500">
                                     {{ $visit->visit_date->format('M d, Y') }}
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <td class="px-3 py-4 sm:px-6 whitespace-nowrap text-sm text-gray-500">
                                     @if($visit->payment->is_paid)
                                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Paid</span>
                                     @else
@@ -104,27 +124,27 @@
             </div>
 
             <!-- Recent Payments -->
-            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-6">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg p-4 sm:p-6">
                 <h3 class="text-lg font-semibold mb-4">Recent Payments</h3>
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>
+                                <th class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient</th>
+                                <th class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                <th class="px-3 py-3 sm:px-6 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
                             @foreach($recentPayments as $payment)
                             <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                <td class="px-3 py-4 sm:px-6 whitespace-nowrap text-sm font-medium text-gray-900">
                                     {{ $payment->visit->patient->name }}
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <td class="px-3 py-4 sm:px-6 whitespace-nowrap text-sm text-gray-500">
                                     ₹{{ number_format($payment->amount_paid) }}
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <td class="px-3 py-4 sm:px-6 whitespace-nowrap text-sm text-gray-500">
                                     {{ ucfirst($payment->payment_method) }}
                                 </td>
                             </tr>

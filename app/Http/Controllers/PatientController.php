@@ -6,6 +6,7 @@ use App\Models\Patient;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Cache;
 
 class PatientController extends Controller
 {
@@ -29,7 +30,8 @@ class PatientController extends Controller
             $query->where('is_paid', $request->boolean('payment_status'));
         }
 
-        $patients = $query->latest()->paginate(10);
+        $key = 'patients:index:' . Cache::get('data:version', 1) . ':' . md5(serialize($request->query()));
+        $patients = Cache::remember($key, 300, fn () => $query->withMax('visits', 'visit_date')->latest()->paginate(10));
 
         return view('patients.index', compact('patients'));
     }
